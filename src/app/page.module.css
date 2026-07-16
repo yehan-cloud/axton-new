@@ -1,0 +1,250 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px 56px;
+}
+
+.main {
+  width: min(1120px, 100%);
+  display: grid;
+  gap: 24px;
+}
+
+.hero,
+.featureCard,
+.testerCard,
+.signalCard {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 24px 80px rgba(2, 8, 23, 0.28);
+  backdrop-filter: blur(20px);
+}
+
+.hero {
+  border-radius: 32px;
+  padding: 36px;
+  display: grid;
+  gap: 16px;
+}
+
+.badge,
+.statusPill,
+.cardLabel {
+  width: fit-content;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  background: rgba(56, 189, 248, 0.12);
+  color: #d6f2ff;
+}
+
+.badge {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 14ch;
+  font-size: clamp(2.8rem, 8vw, 5.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.hero p,
+.featureCard p,
+.runState,
+.signalList,
+.field span,
+.cardLabel {
+  color: var(--muted);
+}
+
+.hero p {
+  max-width: 62ch;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.actions,
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primaryButton,
+.secondaryButton {
+  appearance: none;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 12px 18px;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+  cursor: pointer;
+}
+
+.primaryButton {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
+.secondaryButton {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(159, 174, 212, 0.18);
+  color: var(--foreground);
+}
+
+.featureGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.featureCard {
+  border-radius: 24px;
+  padding: 24px;
+  display: grid;
+  gap: 10px;
+}
+
+.featureCard h2,
+.testerCard h2,
+.signalCard h2 {
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.workspace {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.9fr);
+  align-items: start;
+}
+
+.testerCard,
+.signalCard {
+  border-radius: 28px;
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cardLabel {
+  display: inline-flex;
+  padding: 6px 10px;
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.statusPill {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field span {
+  font-size: 0.92rem;
+}
+
+.field select,
+.field textarea {
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid rgba(159, 174, 212, 0.2);
+  background: var(--surface-strong);
+  color: var(--foreground);
+  padding: 14px 16px;
+  outline: none;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.field select:focus,
+.field textarea:focus {
+  border-color: rgba(125, 211, 252, 0.7);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16);
+}
+
+.runState {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.signalList {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.signalList li {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(159, 174, 212, 0.14);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primaryButton:hover,
+  .secondaryButton:hover {
+    transform: translateY(-1px);
+  }
+
+  .secondaryButton:hover {
+    border-color: rgba(125, 211, 252, 0.45);
+    background: rgba(56, 189, 248, 0.08);
+  }
+}
+
+@media (max-width: 900px) {
+  .featureGrid,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 20px 14px 28px;
+  }
+
+  .hero,
+  .testerCard,
+  .signalCard {
+    border-radius: 24px;
+    padding: 20px;
+  }
+
+  .cardHeader {
+    flex-direction: column;
+  }
+
+  .hero h1 {
+    max-width: 12ch;
+  }
+}
