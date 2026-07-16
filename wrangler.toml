@@ -1,0 +1,37 @@
+name = "axton-new"
+main = "src/worker/index.ts"
+compatibility_date = "2026-07-16"
+
+# Used by local `npm run worker:dev`
+[vars]
+ENVIRONMENT = "local"
+
+# --- Development (developers push to `development` branch) ---
+[env.development]
+name = "axton-new-development"
+
+[env.development.vars]
+ENVIRONMENT = "development"
+
+[env.development.triggers]
+crons = ["*/5 * * * *"]
+
+# --- Staging (QA on `staging` branch) ---
+[env.staging]
+name = "axton-new-staging"
+
+[env.staging.vars]
+ENVIRONMENT = "staging"
+
+[env.staging.triggers]
+crons = ["*/15 * * * *"]
+
+# --- Production (live on `production` branch) ---
+[env.production]
+name = "axton-new-production"
+
+[env.production.vars]
+ENVIRONMENT = "production"
+
+[env.production.triggers]
+crons = ["0 * * * *"]

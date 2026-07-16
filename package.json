@@ -6,7 +6,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "worker:dev": "wrangler dev",
+    "worker:dev:scheduled": "wrangler dev --test-scheduled",
+    "worker:deploy": "wrangler deploy --env development",
+    "worker:deploy:development": "wrangler deploy --env development",
+    "worker:deploy:staging": "wrangler deploy --env staging",
+    "worker:deploy:production": "wrangler deploy --env production",
+    "worker:tail": "wrangler tail --env development",
+    "worker:tail:development": "wrangler tail --env development",
+    "worker:tail:staging": "wrangler tail --env staging",
+    "worker:tail:production": "wrangler tail --env production"
   },
   "dependencies": {
     "next": "16.2.10",
@@ -14,12 +24,14 @@
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260710.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.24.0"
   }
 }
