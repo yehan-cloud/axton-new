@@ -5,26 +5,18 @@ export default function Home() {
     <div className={styles.page}>
       <main className={styles.main}>
         <section className={styles.hero}>
-          <span className={styles.badge}>Welcome</span>
-          <h1>Your app will appear here once you complete your first deployment.</h1>
+          <span className={styles.badge}>Development</span>
+          <h1>Development deployment test is live.</h1>
           <p className={styles.description}>
-            Deployment didn&apos;t work? Here are some options:
+            This visible change confirms that commits to the development branch deploy the web app.
           </p>
 
           <ul className={styles.linkList}>
             <li>
-              Check out{' '}
-              <a
-                href="https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                our docs
-              </a>
+              Web deployment target: <strong>development</strong>
             </li>
             <li>
-              Click the <strong>Feedback</strong> button in the bottom-left
-              corner of the service page
+              Next deployment: push this commit to GitHub
             </li>
           </ul>
         </section>
