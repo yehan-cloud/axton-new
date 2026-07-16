@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Produces static files in `out/` for Cloudflare Pages.
+  output: "export",
   reactCompiler: true,
 };
 

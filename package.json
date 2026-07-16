@@ -5,6 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "web:deploy:development": "next build && wrangler deploy --config wrangler.web.jsonc --env development",
+    "web:deploy:staging": "next build && wrangler deploy --config wrangler.web.jsonc --env staging",
+    "web:deploy:production": "next build && wrangler deploy --config wrangler.web.jsonc --env production",
     "start": "next start",
     "lint": "eslint",
     "worker:dev": "wrangler dev",

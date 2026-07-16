@@ -1,0 +1,49 @@
+name: Deploy Cloudflare Pages site
+
+on:
+  push:
+    branches: [development, staging, production]
+    paths:
+      - "src/app/**"
+      - "public/**"
+      - "next.config.ts"
+      - "wrangler.web.jsonc"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/deploy-web.yml"
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        required: true
+        default: development
+        type: choice
+        options: [development, staging, production]
+
+concurrency:
+  group: deploy-web-${{ github.event_name == 'workflow_dispatch' && inputs.environment || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static website
+        run: npm run build
+
+      - name: Deploy website
+        run: npx wrangler deploy --config wrangler.web.jsonc --env ${{ github.event_name == 'workflow_dispatch' && inputs.environment || github.ref_name }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

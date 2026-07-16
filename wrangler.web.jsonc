@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "axton-new-web",
+  "compatibility_date": "2026-07-16",
+  "assets": {
+    "directory": "./out"
+  },
+  "env": {
+    "development": { "name": "axton-new-web-development" },
+    "staging": { "name": "axton-new-web-staging" },
+    "production": { "name": "axton-new-web-production" }
+  }
+}
