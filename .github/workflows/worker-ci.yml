@@ -30,11 +30,11 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "24"
           cache: npm
 
       - name: Install dependencies
@@ -45,9 +45,15 @@ jobs:
 
       - name: Validate Worker bundle (development)
         run: npx wrangler deploy --dry-run --env development --outdir /tmp/worker-bundle-dev
+        env:
+          CI: true
 
       - name: Validate Worker bundle (staging)
         run: npx wrangler deploy --dry-run --env staging --outdir /tmp/worker-bundle-staging
+        env:
+          CI: true
 
       - name: Validate Worker bundle (production)
         run: npx wrangler deploy --dry-run --env production --outdir /tmp/worker-bundle-production
+        env:
+          CI: true

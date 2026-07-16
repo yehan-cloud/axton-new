@@ -59,11 +59,11 @@ jobs:
     runs-on: ubuntu-latest
     environment: ${{ needs.resolve-environment.outputs.wrangler_env }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "24"
           cache: npm
 
       - name: Install dependencies
@@ -72,6 +72,7 @@ jobs:
       - name: Deploy with Wrangler
         run: npx wrangler deploy --env ${{ needs.resolve-environment.outputs.wrangler_env }}
         env:
+          CI: true
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
