@@ -1,0 +1,53 @@
+name: Worker CI
+
+on:
+  pull_request:
+    branches:
+      - development
+      - staging
+      - production
+    paths:
+      - "src/worker/**"
+      - "wrangler.toml"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.worker.json"
+      - ".github/workflows/worker-ci.yml"
+  push:
+    branches:
+      - development
+      - staging
+      - production
+    paths:
+      - "src/worker/**"
+      - "wrangler.toml"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.worker.json"
+      - ".github/workflows/worker-ci.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint project
+        run: npm run lint
+
+      - name: Validate Worker bundle (development)
+        run: npx wrangler deploy --dry-run --env development --outdir /tmp/worker-bundle-dev
+
+      - name: Validate Worker bundle (staging)
+        run: npx wrangler deploy --dry-run --env staging --outdir /tmp/worker-bundle-staging
+
+      - name: Validate Worker bundle (production)
+        run: npx wrangler deploy --dry-run --env production --outdir /tmp/worker-bundle-production
